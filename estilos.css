@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+}
+.ancho {
+    max-width: 1200px;
+    margin: auto;
+}
+.margen {
+    padding: 20px;
+}
+.contenedor_cabecera {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+.logo img {
+    height: 60px;
+}
+
+.fondo_gris{
+    background-color: #ffffff;
+    border-top: 3px solid #ccc;
+    border-bottom: 3px solid #ccc;
+    width: 100%;
+}
+.contenedor_menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+.contenedor_menu a {
+    text-decoration: none;
+    color: #333;
+    padding: 15px 25px;
+    border-left: 1px solid #ccc;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.2s ease-in-out;
+}
+.contenedor_menu a:last-child {
+    border-right: 1px solid #ccc;
+}
+.contenedor_menu a:hover{
+    background-color: black;
+    color: white;
+}
+
+/* aqui termina todo el header */
+
+.seccion_hero {
+    width: 100%;
+    max-height: 420px; 
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.foto_principal {
+    width: 100%;
+    height: 100%;
+}
+.foto_principal img {
+    width: 100%;
+    display: block;
+}
+.capa_texto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.5);  /* cambiar de hexadecimal a rgba para manejar mejor la transparencia */
+    padding: 10px 40px;                            /*El valor para la tranparencia es el ultimo  */
+}
+
+.capa_texto h1 {
+    font-size: 40px;
+}
+.barra_popular {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+    font-size: 20px;
+}
+.contenedor_productos {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.tarjeta_producto {
+    flex: 1;
+    min-width: 250px; 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.imagen_circular img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tarjeta_producto p {
+    text-align: center;
+    font-size: 14px;
+    line-height: 20px;
+    color: #333;
+    max-width: 250px;
+    margin: 0 auto;
+
+}
+.btn_gris {
+    background-color: #ccc;
+    color: #333;
+    text-decoration: none;
+    padding: 8px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.2s ease-in-out;
+}
+.btn_gris:hover {
+    background-color: #272727;
+    color: white;
+}
+.contenedor_footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 8px solid #c9c9c9;
+    border-bottom: 8px solid #272727;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.pie_pagina {
+    background-color: white;
+    padding: 20px 0;
+}
+.logo_footer img {
+    height: 40px;
+}
+
+.redes_sociales a {
+    color: #333;
+    font-size: 25px;
+    margin-left: 40px;
+}
+.redes_sociales i {
+    transition: color 0.2s ease-in-out;
+}
+.redes_sociales a:hover i{
+    color: #c9c9c9;
+}
+/* VISTA MÓVIL */
+@media (max-width: 480px) {
+
+    /* NAV: Botones a lo ancho y centrados */
+    .contenedor_menu {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .contenedor_menu a {
+        width: 100%;
+        text-align: center;
+        border-left: none; 
+        border-right: none;
+        border-bottom: 2px solid #ccccccf8; /* Línea separadora */
+        padding: 15px 0; /* Asegura espacio vertical */
+        font-size: 12px;
+        display: block; /* Para que tome todo el ancho */
+    }
+
+    .contenedor_menu a:last-child {
+        border-bottom: none;
+    }
+
+    /* 2. HERO: Imagen y Texto */
+    .seccion_hero {
+        /* Permitimos que la sección reduzca su altura en móvil */
+        height: 100%;
+        height: 500px; 
+    }
+
+    .foto_principal {
+        width: 100%;
+        height: 100%;
+    }
+
+    .foto_principal img {
+        /* EL ERROR ESTABA AQUÍ: Tenías width: 300% */
+        width: 100%; 
+        height: 100%;
+        object-fit: cover; /* Mantiene la proporción sin deformarse */
+        /* object-position permite elegir qué parte de la imagen se ve al recortar */
+        object-position: 70% center; 
+    }
+
+    .capa_texto {
+        /* Mantenemos posición absoluta y fondo translúcido */
+        position: absolute;
+        width: 100%; 
+        padding: 20px;/* Padding arriba y abajo, 0 a los lados */
+        /* Reducimos la transparencia para que coincida con la imagen */
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .capa_texto h1 {
+        font-size: 32px;
+        line-height: 1.2; /* Junta un poco las líneas del texto */
+        /* Forzamos el salto de línea reduciendo el ancho máximo del texto, NO del contenedor */
+        max-width: 200px; 
+        margin: 0 auto; /* Centra el h1 dentro de .capa_texto */
+    }
+
+    /* PRODUCTOS: Una sola columna */
+    .contenedor_productos {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .tarjeta_producto {
+        width: 100%; 
+    }
+
+    /* FOOTER: Centrado vertical */
+    .contenedor_footer {
+        left: 100%;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        border-top: 5px solid #c9c9c9; /* Reduce el grosor en móvil */
+    }
+
+    .redes_sociales a {
+        margin: 15px;
+    }
+    .pie_pagina{
+        /*border-bottom: 5px solid #272727;*/
+
+    }
+}
