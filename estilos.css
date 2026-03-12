@@ -185,18 +185,17 @@ body {
         border-left: none; 
         border-right: none;
         border-bottom: 2px solid #ccccccf8; /* Línea separadora */
-        padding: 15px 0; /* Asegura espacio vertical */
+        padding: 15px 0; 
         font-size: 12px;
-        display: block; /* Para que tome todo el ancho */
+        display: block; 
     }
 
     .contenedor_menu a:last-child {
         border-bottom: none;
     }
 
-    /* 2. HERO: Imagen y Texto */
+    /* HERO: Imagen y Texto */
     .seccion_hero {
-        /* Permitimos que la sección reduzca su altura en móvil */
         height: 100%;
         height: 500px; 
     }
@@ -207,32 +206,28 @@ body {
     }
 
     .foto_principal img {
-        /* EL ERROR ESTABA AQUÍ: Tenías width: 300% */
         width: 100%; 
         height: 100%;
-        object-fit: cover; /* Mantiene la proporción sin deformarse */
-        /* object-position permite elegir qué parte de la imagen se ve al recortar */
+        object-fit: cover; 
         object-position: 70% center; 
     }
 
     .capa_texto {
-        /* Mantenemos posición absoluta y fondo translúcido */
         position: absolute;
         width: 100%; 
-        padding: 20px;/* Padding arriba y abajo, 0 a los lados */
-        /* Reducimos la transparencia para que coincida con la imagen */
+        padding: 20px;
         background-color: rgba(255, 255, 255, 0.5);
     }
 
     .capa_texto h1 {
         font-size: 32px;
-        line-height: 1.2; /* Junta un poco las líneas del texto */
-        /* Forzamos el salto de línea reduciendo el ancho máximo del texto, NO del contenedor */
+        line-height: 1.2; 
+
         max-width: 200px; 
-        margin: 0 auto; /* Centra el h1 dentro de .capa_texto */
+        margin: 0 auto; 
     }
 
-    /* PRODUCTOS: Una sola columna */
+    /* PRODUCTOS*/
     .contenedor_productos {
         flex-direction: column;
         align-items: center;
@@ -243,13 +238,13 @@ body {
         width: 100%; 
     }
 
-    /* FOOTER: Centrado vertical */
+    /* FOOTER*/
     .contenedor_footer {
         left: 100%;
         flex-direction: column;
         gap: 20px;
         text-align: center;
-        border-top: 5px solid #c9c9c9; /* Reduce el grosor en móvil */
+        border-top: 5px solid #c9c9c9; 
     }
 
     .redes_sociales a {
